@@ -1,0 +1,42 @@
+{
+  "expo": {
+    "name": "SmartCrop",
+    "slug": "smartcrop",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#065f46"
+    },
+    "scheme": "smartcrop",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "ph.psu.mamaril.smartcrop",
+      "infoPlist": {
+        "NSCameraUsageDescription": "SmartCrop uses the camera to capture leaf photos for on-device disease classification.",
+        "NSPhotoLibraryUsageDescription": "SmartCrop can read leaf photos from your library to classify them offline."
+      }
+    },
+    "android": {
+      "package": "ph.psu.mamaril.smartcrop",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/icon.png",
+        "backgroundColor": "#065f46"
+      },
+      "permissions": ["CAMERA", "READ_EXTERNAL_STORAGE"]
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single"
+    },
+    "plugins": [
+      "expo-router",
+      ["expo-camera", { "cameraPermission": "Allow SmartCrop to use your camera to capture leaf photos." }],
+      ["expo-image-picker", { "photosPermission": "Allow SmartCrop to access your photos." }],
+      "react-native-fast-tflite"
+    ]
+  }
+}
