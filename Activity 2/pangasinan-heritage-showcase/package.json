@@ -1,0 +1,19 @@
+{
+  "name": "pangasinan-heritage-showcase",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "nuxt dev",
+    "build": "nuxt build",
+    "generate": "nuxt generate",
+    "verify": "node verify.mjs"
+  },
+  "dependencies": {
+    "nuxt": "^3.20.0",
+    "vue": "^3.5.0",
+    "vue-router": "^4.5.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.0"
+  }
+}
