@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Students CRUD — MITS02a Activity 4</title>
+<link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">S</div>
+    <div>
+      <h1>Students Registry</h1>
+      <p class="muted">MITS02a — Activity 4 · CRUD SPA (REST API)</p>
+    </div>
+  </div>
+  <div class="actions">
+    <label class="api-field">
+      <span>API Base</span>
+      <input id="apiBase" type="text" value="http://localhost:3500/api/students"/>
+    </label>
+    <button id="refreshBtn" class="btn btn-ghost" title="Refresh">⟳ Refresh</button>
+    <button id="addBtn" class="btn btn-primary">+ Add Student</button>
+  </div>
+</header>
+
+<main class="container">
+  <section id="alertHost" aria-live="polite"></section>
+
+  <div class="toolbar">
+    <input id="searchInput" class="search" type="search" placeholder="Search by name…"/>
+    <div class="count" id="count">—</div>
+  </div>
+
+  <div id="listHost" class="grid">
+    <div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>
+  </div>
+</main>
+
+<!-- Student form modal -->
+<div id="formModal" class="modal" hidden>
+  <div class="modal-card">
+    <header><h2 id="formTitle">Add Student</h2><button class="btn-close" data-close>✕</button></header>
+    <form id="studentForm" novalidate>
+      <input type="hidden" id="fId"/>
+      <label>First name
+        <input id="fFirst" type="text" required minlength="1" maxlength="50"/>
+        <small class="err" data-err="first"></small>
+      </label>
+      <label>Last name
+        <input id="fLast" type="text" required minlength="1" maxlength="50"/>
+        <small class="err" data-err="last"></small>
+      </label>
+      <label>Age
+        <input id="fAge" type="number" min="1" max="120" required/>
+        <small class="err" data-err="age"></small>
+      </label>
+      <footer>
+        <button type="button" class="btn btn-ghost" data-close>Cancel</button>
+        <button type="submit" id="saveBtn" class="btn btn-primary">Save</button>
+      </footer>
+    </form>
+  </div>
+</div>
+
+<!-- Detail modal -->
+<div id="detailModal" class="modal" hidden>
+  <div class="modal-card">
+    <header><h2>Student Profile</h2><button class="btn-close" data-close>✕</button></header>
+    <div id="detailBody" class="detail"></div>
+    <footer>
+      <button class="btn btn-ghost" data-close>Close</button>
+    </footer>
+  </div>
+</div>
+
+<!-- Delete confirm -->
+<div id="confirmModal" class="modal" hidden>
+  <div class="modal-card small">
+    <header><h2>Delete student?</h2><button class="btn-close" data-close>✕</button></header>
+    <p id="confirmText" class="muted"></p>
+    <footer>
+      <button class="btn btn-ghost" data-close>Cancel</button>
+      <button id="confirmDelBtn" class="btn btn-danger">Delete</button>
+    </footer>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
