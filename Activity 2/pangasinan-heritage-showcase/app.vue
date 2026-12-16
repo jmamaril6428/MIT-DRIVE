@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { guide, sites } from "./data/heritage";
-const photos = useRuntimeConfig().app.baseURL + "photos/";
+const base = useRuntimeConfig().app.baseURL;
+const photos = base + "photos/";
+useHead({ link: [{ rel: "icon", type: "image/svg+xml", href: base + "sun.svg" }] });
 useSeoMeta({ title: guide.title, description: guide.introduction });
 </script>
 <template>
@@ -65,6 +67,8 @@ useSeoMeta({ title: guide.title, description: guide.introduction });
       <div class="grid">
         <article v-for="(site, i) in sites" :id="`place-${i}`" :key="site.name">
           <img
+            :srcset="`${photos}${site.image}-640.webp 640w, ${photos}${site.image}.webp 800w`"
+            sizes="(min-width: 1380px) 379px, (min-width: 850px) calc(29vw - 1.33rem), 87vw"
             :src="`${photos}${site.image}.webp`"
             width="800"
             height="534"

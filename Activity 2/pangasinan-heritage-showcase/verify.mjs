@@ -59,7 +59,11 @@ try {
   const refs = new Set();
   for (const [, url] of html.matchAll(/(?:src|href|srcset)="([^"]+)"/g)) {
     if (url.startsWith("#")) assert(html.includes(`id="${url.slice(1)}"`), url);
-    else if (!url.startsWith("https://")) refs.add(url);
+    else if (!url.startsWith("https://")) {
+      for (const candidate of url.split(",")) {
+        refs.add(candidate.trim().split(/\s+/)[0]);
+      }
+    }
   }
   assert(refs.size >= 5);
   for (const tag of html.matchAll(/<img [^>]+>/g))
