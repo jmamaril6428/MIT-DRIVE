@@ -27,7 +27,7 @@ A mobile-first Nuxt 3 static guide to Alaminos’ Hundred Islands, Cape Bolinao 
 | Best Practices | ≥ 85 | 96 |
 | SEO | ≥ 90 | 100 |
 
-All four categories clear their targets. The audit raised two findings, both fixed in the same pass: the page requested `/favicon.ico` from the domain root and received a 404 (it now links to its own `sun.svg`), and the three destination cards served 800-pixel images to every viewport (they now offer 640-pixel WebP variants through `srcset` and `sizes`). A local re-run of the revised build scored 100/100/100/100; that is a local measurement and is not presented as the live score. The raw HTML and JSON reports are in [performance_audit/](performance_audit/).
+All four categories clear their targets. The audit raised two findings, both fixed in the same pass: the page requested `/favicon.ico` from the domain root and received a 404 (it now links to its own `sun.svg`), and the three destination cards served 800-pixel images to every viewport (they now offer 640-pixel WebP variants through `srcset` and `sizes`). A local re-run of the revised build scored 100/100/100/100; that is a local measurement and is not presented as the live score. The raw HTML reports are in [performance_audit/](performance_audit/).
 
 #### Reproduce from Activity 2 with Node 22.23 and npm
 
