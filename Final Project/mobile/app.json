@@ -1,0 +1,38 @@
+{
+  "expo": {
+    "name": "PanHeritage Connect",
+    "slug": "panheritage-connect",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "ph.edu.psu.panheritage"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#0E566A",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "package": "ph.edu.psu.panheritage"
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro"
+    },
+    "scheme": "panheritage",
+    "description": "Discover Pangasinan heritage sites: Hundred Islands, Cape Bolinao Lighthouse and Balungao Hot Springs.",
+    "primaryColor": "#0E566A",
+    "splash": {
+      "backgroundColor": "#0E566A"
+    },
+    "extra": {
+      "student": "Julius Cesar O. Mamaril (MIT-25-1-SAS-0137)",
+      "course": "MITS02a Advanced Web and Mobile Development"
+    }
+  }
+}

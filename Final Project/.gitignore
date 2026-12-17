@@ -1,0 +1,19 @@
+# Dependencies and build output — never committed (see Final Project README §6)
+node_modules/
+.nuxt/
+.output/
+.data/
+.nitro/
+.cache/
+dist/
+.expo/
+web-build/
+*.tsbuildinfo
+# Secrets
+.env
+.env.*
+!.env.example
+# Logs / OS noise
+*.log
+npm-debug.log*
+.DS_Store

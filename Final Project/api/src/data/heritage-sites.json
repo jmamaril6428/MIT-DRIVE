@@ -1,0 +1,59 @@
+[
+  {
+    "slug": "hundred-islands",
+    "name": "Hundred Islands",
+    "location": "Alaminos City",
+    "category": "nature",
+    "tags": ["Nature", "Coastal", "Island hopping"],
+    "summary": "A maze of forested limestone islets in Lingayen Gulf, explored by outrigger boat from Lucap Wharf.",
+    "description": "From Lucap Wharf in Alaminos City, local boat crews steer outrigger bancas through a scatter of limestone islands and islets in Lingayen Gulf. Many are small and wooded, ringed by shallow turquoise water, and at low tide pale strips of sand emerge between the trees and the sea. The landscape is protected, so the experience depends on visitors who leave it as they found it.",
+    "visitorTip": "Ask at the wharf about sea conditions and which islands are open before boarding. Leave shells and coral where you find them.",
+    "image": "hundred-islands.webp",
+    "imageAlt": "Green limestone islands rising from turquoise water around a narrow sandbar.",
+    "imageCredit": {
+      "source": "See Pangasinan — Hundred Islands National Park",
+      "url": "https://seepangasinan.com/places/hundred-islands-national-park/",
+      "note": "Reused from Activity 2 for academic purposes; reuse rights not yet confirmed with the publisher."
+    },
+    "visits": 1284,
+    "updatedAt": "2026-12-10T09:00:00+08:00"
+  },
+  {
+    "slug": "cape-bolinao-lighthouse",
+    "name": "Cape Bolinao Lighthouse",
+    "location": "Bolinao",
+    "category": "landmark",
+    "tags": ["Landmark", "Culture", "Coastal"],
+    "summary": "A white lighthouse tower on Punta Piedra Point that has guided ships past Pangasinan's rocky western headland.",
+    "description": "On Punta Piedra Point at the north-western edge of Pangasinan, a tall white tower marks the approach to the Bolinao coast. Its light helped sailors steer clear of the rocky shallows below the headland, and it remains a working aid to navigation and one of the province's most recognisable heritage structures. Visitors come for the tower, the sea views and the story of the province's seafaring past.",
+    "visitorTip": "Plan to see the tower from the grounds. Check local access notices and stay on marked paths.",
+    "image": "cape-bolinao-lighthouse.webp",
+    "imageAlt": "A path framed by trees leads to the white tower of Cape Bolinao Lighthouse.",
+    "imageCredit": {
+      "source": "See Pangasinan — Cape Bolinao Lighthouse",
+      "url": "https://seepangasinan.com/places/cape-bolinao-lighthouse/",
+      "note": "Reused from Activity 2 for academic purposes; reuse rights not yet confirmed with the publisher."
+    },
+    "visits": 947,
+    "updatedAt": "2026-12-12T14:30:00+08:00"
+  },
+  {
+    "slug": "balungao-hot-springs",
+    "name": "Balungao Hot Springs",
+    "location": "Balungao",
+    "category": "wellness",
+    "tags": ["Wellness", "Nature", "Inland"],
+    "summary": "Warm spring-fed pools at the foot of Mount Balungao, an inland counterpoint to the Pangasinan coast.",
+    "description": "At the foot of Mount Balungao in eastern Pangasinan, warm water rises through the ground and feeds outdoor pools shaded by trees and shelters. For generations families have come here to soak and rest, making Balungao the province's best-known inland wellness destination and a complement to the coastal sites of Alaminos and Bolinao.",
+    "visitorTip": "Bring a towel and drinking water. Check posted pool temperatures and follow staff guidance before entering.",
+    "image": "balungao-hot-springs.webp",
+    "imageAlt": "Blue outdoor pools and shaded shelters nestled among trees at Balungao.",
+    "imageCredit": {
+      "source": "See Pangasinan — Balungao Hot and Cold Springs and Hilltop Adventure",
+      "url": "https://seepangasinan.com/places/balungao-hot-and-cold-springs-and-hilltop-adventure/",
+      "note": "Reused from Activity 2 for academic purposes; reuse rights not yet confirmed with the publisher."
+    },
+    "visits": 612,
+    "updatedAt": "2026-12-15T08:15:00+08:00"
+  }
+]

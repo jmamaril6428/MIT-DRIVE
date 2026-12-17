@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <title id="t">PanHeritage Connect — C4 Level 1: System Context</title>
+  <desc id="d">Tourists use the mobile app, tourism admins use the web dashboard and the instructor reviews the public demo. All talk to PanHeritage Connect over HTTPS. The system is built by GitHub Actions and its web demo is served by the GitHub Pages CDN.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#3c484e"/>
+    </marker>
+    <style>
+      .title{font-size:18px;font-weight:700;fill:#0b1b22}
+      .sub{font-size:12px;fill:#46585f}
+      .name{font-size:14px;font-weight:700;fill:#fff}
+      .meta{font-size:11px;fill:#fff;opacity:.92}
+      .lbl{font-size:11px;fill:#3c484e;font-weight:600}
+      .line{stroke:#3c484e;stroke-width:1.6;fill:none;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="800" height="500" fill="#F7F9FA"/>
+  <text x="24" y="34" class="title">System Context — PanHeritage Connect</text>
+  <text x="24" y="54" class="sub">C4 level 1 · MITS02a Final Project · Julius Cesar O. Mamaril · 2026-12-17</text>
+
+  <!-- Actors -->
+  <g>
+    <circle cx="110" cy="112" r="16" fill="#A96A16"/>
+    <rect x="40" y="132" width="140" height="70" rx="12" fill="#A96A16"/>
+    <text x="110" y="158" text-anchor="middle" class="name">Tourist</text>
+    <text x="110" y="176" text-anchor="middle" class="meta">[Person] browses sites</text>
+    <text x="110" y="191" text-anchor="middle" class="meta">on the mobile app</text>
+  </g>
+  <g>
+    <circle cx="110" cy="252" r="16" fill="#A96A16"/>
+    <rect x="40" y="272" width="140" height="70" rx="12" fill="#A96A16"/>
+    <text x="110" y="298" text-anchor="middle" class="name">Tourism Admin</text>
+    <text x="110" y="316" text-anchor="middle" class="meta">[Person] edits content</text>
+    <text x="110" y="331" text-anchor="middle" class="meta">on the web dashboard</text>
+  </g>
+  <g>
+    <circle cx="110" cy="392" r="16" fill="#A96A16"/>
+    <rect x="40" y="412" width="140" height="70" rx="12" fill="#A96A16"/>
+    <text x="110" y="438" text-anchor="middle" class="name" font-size="13">Instructor / Reviewer</text>
+    <text x="110" y="456" text-anchor="middle" class="meta">[Person] reviews demo,</text>
+    <text x="110" y="471" text-anchor="middle" class="meta">code, ADRs and CI</text>
+  </g>
+
+  <!-- System boundary -->
+  <rect x="270" y="150" width="250" height="230" rx="14" fill="none" stroke="#0E566A" stroke-width="2" stroke-dasharray="7 5"/>
+  <text x="282" y="172" font-size="11" font-weight="700" fill="#0E566A">PANHERITAGE CONNECT BOUNDARY</text>
+  <rect x="295" y="195" width="200" height="160" rx="12" fill="#0E566A"/>
+  <text x="395" y="232" text-anchor="middle" class="name" font-size="16">PanHeritage Connect</text>
+  <text x="395" y="254" text-anchor="middle" class="meta">[Software System]</text>
+  <text x="395" y="280" text-anchor="middle" class="meta">Web dashboard · mobile app ·</text>
+  <text x="395" y="296" text-anchor="middle" class="meta">centralized REST API for</text>
+  <text x="395" y="312" text-anchor="middle" class="meta">Hundred Islands, Cape Bolinao</text>
+  <text x="395" y="328" text-anchor="middle" class="meta">Lighthouse, Balungao Hot Springs</text>
+
+  <!-- External systems -->
+  <rect x="610" y="140" width="170" height="90" rx="12" fill="#6b7a82"/>
+  <text x="695" y="172" text-anchor="middle" class="name">GitHub Pages CDN</text>
+  <text x="695" y="192" text-anchor="middle" class="meta">[External System]</text>
+  <text x="695" y="210" text-anchor="middle" class="meta">serves the static web demo</text>
+
+  <rect x="610" y="300" width="170" height="90" rx="12" fill="#6b7a82"/>
+  <text x="695" y="332" text-anchor="middle" class="name">GitHub Actions</text>
+  <text x="695" y="352" text-anchor="middle" class="meta">[External System]</text>
+  <text x="695" y="370" text-anchor="middle" class="meta">lint, test, build, deploy</text>
+
+  <!-- Relationships -->
+  <path class="line" d="M180 167 C230 167 250 230 295 240"/>
+  <text x="196" y="160" class="lbl">HTTPS · REST/JSON</text>
+  <path class="line" d="M180 307 L295 290"/>
+  <text x="192" y="290" class="lbl">HTTPS · JWT</text>
+  <path class="line" d="M180 447 C240 447 260 360 300 352"/>
+  <text x="196" y="470" class="lbl">HTTPS (public demo)</text>
+  <path class="line" d="M495 245 L610 195"/>
+  <text x="503" y="200" class="lbl">publishes · HTTPS</text>
+  <path class="line" d="M610 345 L495 320"/>
+  <text x="508" y="362" class="lbl">builds on push</text>
+</svg>
