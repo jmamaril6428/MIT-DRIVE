@@ -5,6 +5,17 @@ MITS02a Advanced Web and Mobile Development · Final Project · 2026-12-17
 
 ---
 
+## Submission Files
+
+| File | Description |
+|---|---|
+| [PANHERITAGE CONNECT PROJECT DOC.pdf](PANHERITAGE%20CONNECT%20PROJECT%20DOC.pdf) | Full project documentation (24 pages): scope, ADRs, framework matrix, C4 diagrams, shared logic, features, API, AI forecast, CI/CD, security, testing, user guide, limitations |
+| [panheritage-connect.apk](panheritage-connect.apk) | Android app (package `ph.edu.psu.panheritage`, v1.0.0, Android 7.0+, debug-signed, 37.9 MB) |
+| [Web Link and Accounts.txt](Web%20Link%20and%20Accounts.txt) | Live web link, demo accounts and known issues |
+| Live web demo | https://jmamaril6428.github.io/MIT-DRIVE/final-project/ |
+
+---
+
 ## 1. Executive Summary
 
 Content about Pangasinan's attractions is scattered across social media posts and static pages, and nobody owns keeping it current. As a result:
@@ -80,7 +91,7 @@ The two client wrappers below contain only platform glue; every rule lives in `s
 **Platform-specific:**
 
 - `web/composables/useHeritageSites.ts` and `useAuth.ts`: Vue `useState` / `useCookie` reactivity and routing on 401.
-- `mobile/src/services/api.ts`: base-URL choice (Android emulator `10.0.2.2`, `EXPO_PUBLIC_API_BASE` for a phone) and enabling the offline fallback.
+- `mobile/src/services/api.ts`: base-URL choice (Android emulator `10.0.2.2`, `EXPO_PUBLIC_API_BASE` for a phone), a 4-second request timeout, bundled offline photos, and enabling the offline fallback.
 
 **Measured** (non-blank, non-comment lines, 2026-12-17):
 
@@ -88,13 +99,13 @@ The two client wrappers below contain only platform glue; every rule lives in `s
 |---|---:|
 | `shared/heritage-core.js` (shared) | 204 |
 | `web/composables/useHeritageSites.ts` + `useAuth.ts` (web-only) | 51 + 24 = 75 |
-| `mobile/src/services/api.ts` (mobile-only) | 19 |
+| `mobile/src/services/api.ts` (mobile-only) | 32 |
 
 **Results:**
 
 - **Web data/auth logic:** 204 / (204 + 75) = **73% shared**.
-- **Mobile data logic:** 204 / (204 + 19) = **91% shared**.
-- **Combined client logic:** 204 / (204 + 94) = **68%** if the shared module is counted once.
+- **Mobile data logic:** 204 / (204 + 32) = **86% shared**.
+- **Combined client logic:** 204 / (204 + 107) = **66%** if the shared module is counted once.
 
 This figure counts business/data logic only. UI components are intentionally platform-native (Vue vs React Native) and are excluded.
 
@@ -154,7 +165,7 @@ Once activated, the workflow runs on push and pull requests to `main` that touch
   - Choose **"Open read-only demo"** on the sign-in page. Edits stay in that browser tab.
   - Full CRUD against the real API requires running §5 locally.
 - **API:** container-ready (stateless, environment-configured, `/health`). Fly.io / Railway hosting is documented as **future scope** and is not deployed.
-- **Mobile:** Expo Go. Run `npx expo start` in `mobile/` and scan the QR code. *Placeholder: no EAS-hosted QR has been published yet.*
+- **Mobile:** Android APK [`panheritage-connect.apk`](panheritage-connect.apk), built with Gradle (`expo prebuild` + `assembleRelease`) and signed with a debug key, so it is fine for side-loading but not for Google Play. The three sites and their photos are bundled, so the app works offline; if it cannot reach an API within 4 seconds it shows the offline copy. For development, run `npx expo start` in `mobile/` and use Expo Go. No EAS-hosted build has been published.
 
 ## 8. Architecture Decision Records
 
