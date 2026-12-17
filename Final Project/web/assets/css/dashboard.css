@@ -1,0 +1,79 @@
+/* ==========================================================================
+   Final Project additions. Uses ONLY Activity 1 tokens (no new raw colours),
+   and Activity 1's container-query approach for responsiveness.
+   ========================================================================== */
+.app-shell { min-height: 100vh; display: flex; flex-direction: column; background: var(--color-surface); }
+.app-main { flex: 1; padding-block: var(--space-8) var(--space-12); }
+.app-main:focus { outline: none; }
+.app-footer { padding-block: var(--space-6); border-top: 1px solid var(--color-border-subtle); }
+.demo-banner { margin: 0; padding: var(--space-2) var(--gutter); background: var(--color-accent-subtle);
+  color: var(--gold-800); font-size: var(--fs-small); text-align: center; }
+
+.page-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+  gap: var(--space-4); margin-bottom: var(--space-6); }
+.section { margin-top: var(--space-10); }
+.section > h2 { margin-bottom: var(--space-4); }
+
+/* Stat cards: 1 → 3 columns by container width */
+.stats-container { container-type: inline-size; container-name: stats; }
+.stats { display: grid; gap: var(--grid-gap); grid-template-columns: 1fr; }
+@container stats (min-width: 40rem) { .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.stat-card { display: flex; gap: var(--space-4); align-items: flex-start; padding: var(--space-5);
+  background: var(--color-bg); border: 1px solid var(--color-border-subtle); border-radius: var(--radius-lg); box-shadow: var(--shadow-1); }
+.stat-card__icon { display: grid; place-items: center; width: 44px; height: 44px; flex: none;
+  border-radius: var(--radius-md); background: var(--color-primary-subtle); color: var(--color-primary); }
+.stat-card__value { margin: var(--space-1) 0; font-family: var(--font-display); font-size: var(--fs-h2);
+  font-weight: var(--fw-bold); color: var(--color-text-strong); line-height: var(--lh-tight); }
+
+/* Forecast bars (AI/predictive feature) */
+.forecast { padding: var(--space-5); background: var(--color-bg); border: 1px solid var(--color-border-subtle); border-radius: var(--radius-lg); }
+.forecast__bars { display: flex; align-items: flex-end; gap: var(--space-2); height: 10rem; margin: var(--space-4) 0 var(--space-2); padding: 0; list-style: none; }
+.forecast__bar { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: var(--space-1); height: 100%; font-size: 0.7rem; color: var(--color-text-muted); }
+.forecast__fill { width: 100%; border-radius: var(--radius-sm) var(--radius-sm) 0 0; background: var(--color-primary); }
+.forecast__bar--predicted .forecast__fill { background: repeating-linear-gradient(135deg, var(--gold-300) 0 6px, var(--gold-500) 6px 12px); }
+.legend { display: flex; flex-wrap: wrap; gap: var(--space-4); margin: 0; padding: 0; list-style: none; font-size: var(--fs-caption); }
+.legend__swatch { display: inline-block; width: 0.8rem; height: 0.8rem; margin-inline-end: var(--space-1); border-radius: 2px; vertical-align: middle; background: var(--color-primary); }
+.legend__swatch--predicted { background: var(--gold-500); }
+
+/* Admin table → stacked rows on narrow containers */
+.table-container { container-type: inline-size; container-name: admin-table; overflow-x: auto;
+  background: var(--color-bg); border: 1px solid var(--color-border-subtle); border-radius: var(--radius-lg); }
+.admin-table { width: 100%; border-collapse: collapse; font-size: var(--fs-small); }
+.admin-table caption { padding: var(--space-4); text-align: start; color: var(--color-text-muted); }
+.admin-table th, .admin-table td { padding: var(--space-3) var(--space-4); text-align: start; border-top: 1px solid var(--color-border-subtle); vertical-align: middle; }
+.admin-table thead th { background: var(--color-surface-raised); color: var(--color-text-strong); font-weight: var(--fw-semibold); }
+.admin-table__actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+@container admin-table (max-width: 40rem) {
+  .admin-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .admin-table tr, .admin-table td { display: block; }
+  .admin-table td { border: 0; padding-block: var(--space-1); }
+  .admin-table tr { border-top: 1px solid var(--color-border-subtle); padding-block: var(--space-3); }
+  .admin-table td::before { content: attr(data-label) ": "; font-weight: var(--fw-semibold); color: var(--color-text-strong); }
+}
+
+/* Forms (built on Activity 1 .input/.select atoms) */
+.form-card { padding: var(--space-6); background: var(--color-bg); border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-lg); box-shadow: var(--shadow-1); }
+.form-grid-container { container-type: inline-size; container-name: form-grid; }
+.form-grid { display: grid; gap: var(--space-4); }
+@container form-grid (min-width: 40rem) { .form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .form-field--wide { grid-column: 1 / -1; } }
+.form-field { display: flex; flex-direction: column; gap: var(--space-1); }
+.form-field label { font-size: var(--fs-small); font-weight: var(--fw-semibold); color: var(--color-text-strong); }
+.form-field .hint { font-size: var(--fs-caption); color: var(--color-text-muted); }
+textarea.input { min-height: 8rem; resize: vertical; line-height: var(--lh-body); }
+.form-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-6); }
+.alert { margin: 0 0 var(--space-4); padding: var(--space-3) var(--space-4); border-radius: var(--radius-md); font-size: var(--fs-small); }
+.alert--error { background: var(--color-danger-subtle); color: var(--color-danger); border: 1px solid var(--color-danger); }
+.alert--success { background: var(--color-primary-subtle); color: var(--sea-700); border: 1px solid var(--sea-300); }
+
+/* Login */
+.login { max-width: 26rem; margin: var(--space-12) auto; }
+.login .site-header__mark { margin-bottom: var(--space-4); }
+.divider { display: flex; align-items: center; gap: var(--space-3); margin: var(--space-5) 0; color: var(--color-text-muted); font-size: var(--fs-caption); }
+.divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: var(--color-border); }
+
+/* Site detail */
+.detail-container { container-type: inline-size; container-name: detail; }
+.detail { display: grid; gap: var(--space-6); }
+@container detail (min-width: 56rem) { .detail { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); align-items: start; } }
+.credit { font-size: var(--fs-caption); color: var(--color-text-muted); }

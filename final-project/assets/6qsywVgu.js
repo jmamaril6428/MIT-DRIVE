@@ -1,0 +1,1 @@
+import{V as a,s as u}from"./CHdO7jDE.js";import{u as i}from"./D_sRWxhH.js";const n=["/login"],l=a(t=>{if(n.includes(t.path))return;const{isAuthenticated:e}=i();if(!e.value)return u({path:"/login",query:t.fullPath!=="/"?{next:t.fullPath}:{}})});export{l as default};

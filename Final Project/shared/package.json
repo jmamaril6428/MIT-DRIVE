@@ -1,0 +1,8 @@
+{
+  "name": "@panheritage/shared",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "heritage-core.js",
+  "description": "Platform-neutral business logic shared by the PanHeritage API, Nuxt web dashboard and Expo mobile app"
+}

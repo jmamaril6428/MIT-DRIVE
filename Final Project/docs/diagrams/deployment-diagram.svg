@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <title id="t">PanHeritage Connect — Deployment Diagram</title>
+  <desc id="d">The GitHub repository triggers GitHub Actions, which lints and tests the API and builds the web and mobile clients. The web artifact is published to GitHub Pages at /MIT-DRIVE/final-project/. The API container path to Fly.io or Railway is documented future scope. The mobile app reaches phones through Expo Go or EAS Build.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#3c484e"/>
+    </marker>
+    <style>
+      .title{font-size:18px;font-weight:700;fill:#0b1b22}
+      .sub{font-size:12px;fill:#46585f}
+      .name{font-size:14px;font-weight:700;fill:#fff}
+      .meta{font-size:11px;fill:#fff;opacity:.92}
+      .lbl{font-size:11px;fill:#3c484e;font-weight:600}
+      .line{stroke:#3c484e;stroke-width:1.6;fill:none;marker-end:url(#arrow)}
+      .future{stroke:#6b7a82;stroke-width:1.6;fill:none;stroke-dasharray:6 5;marker-end:url(#arrow)}
+      .node{fill:none;stroke:#46585f;stroke-width:1.4}
+      .nodet{font-size:11px;font-weight:700;fill:#46585f}
+    </style>
+  </defs>
+  <rect width="800" height="500" fill="#F7F9FA"/>
+  <text x="24" y="34" class="title">Deployment Diagram — PanHeritage Connect</text>
+  <text x="24" y="54" class="sub">Solid arrows: implemented · dashed grey: documented future path (ADR-005)</text>
+
+  <!-- Developer -->
+  <rect x="24" y="200" width="120" height="70" rx="10" fill="#A96A16"/>
+  <text x="84" y="228" text-anchor="middle" class="name">Developer</text>
+  <text x="84" y="246" text-anchor="middle" class="meta">git push / PR</text>
+  <text x="84" y="260" text-anchor="middle" class="meta">to main</text>
+
+  <!-- GitHub node -->
+  <rect x="170" y="80" width="330" height="300" rx="14" class="node"/>
+  <text x="184" y="100" class="nodet">«cloud» github.com</text>
+
+  <rect x="190" y="200" width="120" height="70" rx="10" fill="#0E566A"/>
+  <text x="250" y="226" text-anchor="middle" class="name">Repository</text>
+  <text x="250" y="244" text-anchor="middle" class="meta">MIT-DRIVE</text>
+  <text x="250" y="258" text-anchor="middle" class="meta">Final Project/**</text>
+
+  <rect x="340" y="120" width="145" height="150" rx="10" fill="#0E566A"/>
+  <text x="412" y="144" text-anchor="middle" class="name">GitHub Actions</text>
+  <text x="412" y="162" text-anchor="middle" class="meta">final-project-ci.yml</text>
+  <text x="412" y="186" text-anchor="middle" class="meta">1 lint-api (19 tests)</text>
+  <text x="412" y="204" text-anchor="middle" class="meta">2 build-web</text>
+  <text x="412" y="222" text-anchor="middle" class="meta">3 build-mobile</text>
+  <text x="412" y="240" text-anchor="middle" class="meta">4 deploy-web (main)</text>
+
+  <rect x="330" y="295" width="160" height="65" rx="10" fill="#12697f"/>
+  <text x="412" y="320" text-anchor="middle" class="name">Web artifact</text>
+  <text x="412" y="338" text-anchor="middle" class="meta">nuxt generate (demo)</text>
+  <text x="412" y="352" text-anchor="middle" class="meta">base: /final-project/</text>
+
+  <!-- Pages -->
+  <rect x="560" y="80" width="220" height="110" rx="14" class="node"/>
+  <text x="574" y="100" class="nodet">«edge CDN» GitHub Pages</text>
+  <rect x="580" y="112" width="180" height="66" rx="10" fill="#0E566A"/>
+  <text x="670" y="138" text-anchor="middle" class="name">Web Dashboard (demo)</text>
+  <text x="670" y="156" text-anchor="middle" class="meta">/MIT-DRIVE/final-project/</text>
+  <text x="670" y="170" text-anchor="middle" class="meta">static, read-only seed data</text>
+
+  <!-- API future -->
+  <rect x="560" y="215" width="220" height="110" rx="14" class="node" stroke-dasharray="6 5"/>
+  <text x="574" y="235" class="nodet">«container» Fly.io / Railway</text>
+  <rect x="580" y="247" width="180" height="66" rx="10" fill="#6b7a82"/>
+  <text x="670" y="273" text-anchor="middle" class="name">Centralized API</text>
+  <text x="670" y="291" text-anchor="middle" class="meta">Node 22 · Express · /health</text>
+  <text x="670" y="305" text-anchor="middle" class="meta">future scope (not deployed)</text>
+
+  <!-- Mobile -->
+  <rect x="560" y="350" width="220" height="125" rx="14" class="node"/>
+  <text x="574" y="370" class="nodet">«device» Android / iOS phone</text>
+  <rect x="580" y="382" width="180" height="80" rx="10" fill="#0E566A"/>
+  <text x="670" y="406" text-anchor="middle" class="name">Mobile App</text>
+  <text x="670" y="424" text-anchor="middle" class="meta">Expo Go (QR, dev review)</text>
+  <text x="670" y="440" text-anchor="middle" class="meta">EAS Build for store binaries</text>
+  <text x="670" y="454" text-anchor="middle" class="meta">(documented, not run)</text>
+
+  <!-- Arrows -->
+  <path class="line" d="M144 235 L190 235"/>
+  <path class="line" d="M310 225 L340 205"/>
+  <text x="250" y="195" class="lbl">on push</text>
+  <path class="line" d="M412 270 L412 295"/>
+  <path class="line" d="M490 320 C530 320 530 150 580 145"/>
+  <text x="505" y="345" class="lbl">deploy-pages</text>
+  <path class="future" d="M485 225 L580 275"/>
+  <text x="508" y="232" font-size="11" fill="#6b7a82" font-weight="600">container</text>
+  <path class="line" d="M250 270 C250 440 450 430 580 422"/>
+  <text x="300" y="418" class="lbl">npx expo start / eas build</text>
+  <path class="future" d="M670 382 L670 313"/>
+  <text x="676" y="344" font-size="11" fill="#6b7a82" font-weight="600">HTTPS · REST</text>
+</svg>

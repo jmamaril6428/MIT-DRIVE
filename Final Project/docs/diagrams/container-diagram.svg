@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <title id="t">PanHeritage Connect — C4 Level 2: Containers</title>
+  <desc id="d">The Nuxt 3 web dashboard and the React Native Expo app both import the shared heritage core and call the Express API over HTTPS with JWT. The API reads and writes an in-memory store seeded from heritage-sites.json.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#3c484e"/>
+    </marker>
+    <style>
+      .title{font-size:18px;font-weight:700;fill:#0b1b22}
+      .sub{font-size:12px;fill:#46585f}
+      .name{font-size:14px;font-weight:700;fill:#fff}
+      .meta{font-size:11px;fill:#fff;opacity:.92}
+      .lbl{font-size:11px;fill:#3c484e;font-weight:600}
+      .line{stroke:#3c484e;stroke-width:1.6;fill:none;marker-end:url(#arrow)}
+      .dash{stroke:#A96A16;stroke-width:1.4;fill:none;stroke-dasharray:5 4;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="800" height="500" fill="#F7F9FA"/>
+  <text x="24" y="34" class="title">Container Diagram — PanHeritage Connect</text>
+  <text x="24" y="54" class="sub">C4 level 2 · arrows show runtime calls; dashed gold lines show the shared code import</text>
+
+  <!-- Actors -->
+  <rect x="24" y="90" width="120" height="50" rx="10" fill="#A96A16"/>
+  <text x="84" y="112" text-anchor="middle" class="name">Tourism Admin</text>
+  <text x="84" y="128" text-anchor="middle" class="meta">[Person]</text>
+  <rect x="24" y="370" width="120" height="50" rx="10" fill="#A96A16"/>
+  <text x="84" y="392" text-anchor="middle" class="name">Tourist</text>
+  <text x="84" y="408" text-anchor="middle" class="meta">[Person]</text>
+
+  <!-- System boundary -->
+  <rect x="170" y="70" width="610" height="410" rx="14" fill="none" stroke="#0E566A" stroke-width="2" stroke-dasharray="7 5"/>
+  <text x="184" y="90" font-size="11" font-weight="700" fill="#0E566A">PANHERITAGE CONNECT</text>
+
+  <!-- Web -->
+  <rect x="200" y="105" width="200" height="90" rx="12" fill="#0E566A"/>
+  <text x="300" y="132" text-anchor="middle" class="name">Web Dashboard</text>
+  <text x="300" y="150" text-anchor="middle" class="meta">[Container: Nuxt 3 · Vue 3 · TS]</text>
+  <text x="300" y="168" text-anchor="middle" class="meta">stats, forecast, site editor;</text>
+  <text x="300" y="183" text-anchor="middle" class="meta">Activity 1 tokens &amp; atoms</text>
+
+  <!-- Mobile -->
+  <rect x="200" y="345" width="200" height="90" rx="12" fill="#0E566A"/>
+  <text x="300" y="372" text-anchor="middle" class="name">Mobile App</text>
+  <text x="300" y="390" text-anchor="middle" class="meta">[Container: React Native · Expo]</text>
+  <text x="300" y="408" text-anchor="middle" class="meta">Home, Search, Site detail;</text>
+  <text x="300" y="423" text-anchor="middle" class="meta">offline seed fallback</text>
+
+  <!-- Shared core -->
+  <rect x="215" y="240" width="170" height="60" rx="10" fill="#fff" stroke="#A96A16" stroke-width="2"/>
+  <text x="300" y="264" text-anchor="middle" font-size="13" font-weight="700" fill="#8A5410">shared/heritage-core.js</text>
+  <text x="300" y="282" text-anchor="middle" font-size="11" fill="#46585f">[Library: client, rules, forecast]</text>
+
+  <!-- API -->
+  <rect x="520" y="200" width="220" height="110" rx="12" fill="#0E566A"/>
+  <text x="630" y="228" text-anchor="middle" class="name">Centralized API</text>
+  <text x="630" y="246" text-anchor="middle" class="meta">[Container: Node 22 · Express 4]</text>
+  <text x="630" y="266" text-anchor="middle" class="meta">Zero-Trust gate · JWT HS256</text>
+  <text x="630" y="282" text-anchor="middle" class="meta">Helmet · CORS · rate limits</text>
+  <text x="630" y="298" text-anchor="middle" class="meta">/sites /auth /analytics /photos</text>
+
+  <!-- Store -->
+  <rect x="540" y="375" width="180" height="70" rx="12" fill="#12697f"/>
+  <text x="630" y="400" text-anchor="middle" class="name">Data Store</text>
+  <text x="630" y="418" text-anchor="middle" class="meta">[In-memory, seeded from</text>
+  <text x="630" y="433" text-anchor="middle" class="meta">heritage-sites.json]</text>
+
+  <!-- Relationships -->
+  <path class="line" d="M144 115 L200 140"/>
+  <text x="30" y="158" class="lbl">uses · HTTPS</text>
+  <path class="line" d="M144 395 L200 392"/>
+  <text x="30" y="438" class="lbl">uses · Expo Go</text>
+  <path class="line" d="M400 150 C470 150 480 220 520 235"/>
+  <text x="430" y="150" class="lbl">HTTPS · REST/JSON · JWT</text>
+  <path class="line" d="M400 390 C470 390 480 300 520 285"/>
+  <text x="408" y="372" class="lbl">HTTPS · REST/JSON</text><text x="408" y="386" class="lbl">(public GET)</text>
+  <path class="line" d="M630 310 L630 375"/>
+  <text x="638" y="348" class="lbl">reads / writes</text>
+  <path class="dash" d="M300 195 L300 240"/>
+  <path class="dash" d="M300 345 L300 300"/>
+  <path class="dash" d="M385 270 L520 262"/>
+  <text x="404" y="284" font-size="11" fill="#8A5410" font-weight="600">import (same rules)</text>
+</svg>

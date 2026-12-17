@@ -1,0 +1,119 @@
+# PanHeritage Connect — MITS02a Final Project CI/CD (see Final Project/docs/adr/ADR-005-deployment-strategy.md)
+name: Final Project CI
+
+on:
+  push:
+    branches: [main]
+    paths: ['Final Project/**', '.github/workflows/final-project-ci.yml']
+  pull_request:
+    branches: [main]
+    paths: ['Final Project/**', '.github/workflows/final-project-ci.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: final-project-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  NODE_VERSION: '22'
+
+jobs:
+  lint-api:
+    name: Lint & test API
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Final Project/api
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: Final Project/api/package-lock.json
+      - run: npm ci
+      - name: Syntax check (node --check)
+        run: npm run lint
+      - name: API + shared-core tests (node:test, supertest)
+        run: npm test
+
+  build-web:
+    name: Build web dashboard (Nuxt 3)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Final Project/web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: Final Project/web/package-lock.json
+      - run: npm ci
+      - name: SSR build (talks to the live API)
+        run: npm run build
+      - name: Static demo build for GitHub Pages (/MIT-DRIVE/final-project/)
+        run: npm run generate:demo
+      - uses: actions/upload-artifact@v4
+        with:
+          name: web-demo
+          path: Final Project/web/.output/public
+          retention-days: 7
+
+  build-mobile:
+    name: Build mobile app (Expo web export)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Final Project/mobile
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: Final Project/mobile/package-lock.json
+      - run: npm ci
+      - name: Type-check
+        run: npx tsc --noEmit
+      - name: Expo export (web)
+        run: npx expo export --platform web
+
+  deploy-web:
+    name: Deploy web demo to GitHub Pages
+    needs: [lint-api, build-web, build-mobile]
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    # The repository currently publishes Activities 1–5 with legacy "deploy from branch"
+    # Pages, which also serves the committed /final-project/ folder. deploy-pages only
+    # succeeds once Settings → Pages → Source is "GitHub Actions", so it must not fail CI.
+    continue-on-error: true
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}final-project/
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: web-demo
+          path: web-demo
+      - name: Assemble site (all existing activities + fresh Final Project demo)
+        run: |
+          mkdir -p _site
+          rsync -a --exclude '.git' --exclude '.github' --exclude '_site' --exclude 'web-demo' ./ _site/
+          rm -rf _site/final-project && cp -r web-demo _site/final-project
+          touch _site/.nojekyll
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
