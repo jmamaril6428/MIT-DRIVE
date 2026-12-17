@@ -12,11 +12,13 @@
 | Role | Credential | Value |
 |------|-----------|-------|
 | Teacher | Email | shikyuhoshi@gmail.com |
-| Teacher | Password | 1234567 |
+| Teacher | Password | [REDACTED] |
 | Student | Student ID | 20243928 |
-| Student | Password | castro3928 |
+| Student | Password | [REDACTED] |
 
 > ⚠️ Demo accounts only — do not use in production.
+
+> 🔒 Passwords redacted — this repository is public. Contact the QuizCite authors (Ryan Jay A. Fermo / Lhanie Mae B. De Vera) for access credentials.
 
 ## Known Issues (from authors)
 1. Fix the deployment workflow in GitHub Actions (CI/CD).
