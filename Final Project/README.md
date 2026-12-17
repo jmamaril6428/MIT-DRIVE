@@ -48,7 +48,7 @@ Final Project/
 ├── mobile/     Expo / React Native tourist app
 ├── shared/     heritage-core.js — business logic used by api, web and mobile
 ├── docs/       adr/ (5 ADRs), diagrams/ (3 SVG), framework-matrix.md
-└── .github/workflows/final-project-ci.yml   (copy; the active one is at repo root)
+└── .github/workflows/final-project-ci.yml   (copy to repo-root .github/workflows/ to activate)
 ```
 
 ## 3. Technology Stack
@@ -134,7 +134,9 @@ npx expo start              # press w for web, a for Android emulator, or scan t
 
 ## 6. CI/CD Pipeline
 
-`.github/workflows/final-project-ci.yml` (repository root) runs on push and pull requests to `main` that touch `Final Project/**`, and can also be started manually. All jobs use Node 22 with `npm ci` and lock-file caching.
+> **Activation status (2026-12-17):** the workflow is committed at `Final Project/.github/workflows/final-project-ci.yml`. GitHub only *runs* workflows from the repository-root `.github/workflows/`, and the automation that pushed this submission was not allowed to write there (the GitHub App lacks the `workflows` permission). **To activate CI, copy the file to `.github/workflows/final-project-ci.yml` at the repository root** (on GitHub: *Add file → Create new file*, then paste). CI has therefore **not run on GitHub yet**. The same steps were run locally on a clean copy: 19/19 tests passed, and the web build and Expo export both succeeded.
+
+Once activated, the workflow runs on push and pull requests to `main` that touch `Final Project/**`, and can also be started manually. All jobs use Node 22 with `npm ci` and lock-file caching.
 
 | Job | Steps |
 |---|---|

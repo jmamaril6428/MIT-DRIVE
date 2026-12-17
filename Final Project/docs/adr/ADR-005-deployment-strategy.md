@@ -12,7 +12,7 @@ Final Project requirement D asks for an automated pipeline and a cloud-native st
 
 ## Decision
 
-1. **CI on GitHub Actions** — `.github/workflows/final-project-ci.yml` at the repository root, since GitHub only runs workflows from there. A copy is kept under `Final Project/.github/workflows/` for the submission tree.
+1. **CI on GitHub Actions** — `.github/workflows/final-project-ci.yml` at the repository root, since GitHub only runs workflows from there. In this submission, the file lives in `Final Project/.github/workflows/`, because the pushing automation lacked GitHub's `workflows` permission. It becomes active once copied to the repository root.
    - Triggers: `push` and `pull_request` to `main` that touch `Final Project/**` (or the workflow itself), plus manual `workflow_dispatch`.
    - Jobs (Node 22, `npm ci` with lock-file caching):
      - `lint-api`: `node --check` on every module, plus 19 `node:test` tests.
