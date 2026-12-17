@@ -4,14 +4,14 @@
  */
 import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 import { colors, font, radius, space, TARGET_MIN } from '../theme/tokens';
-import { imageUrl, type HeritageSite } from '../services/api';
+import { imageSource, type HeritageSite } from '../services/api';
 
 interface Props { site: HeritageSite; onPress: () => void }
 
 export default function HeritageCard({ site, onPress }: Props) {
   return (
     <View style={styles.card}>
-      <Image source={{ uri: imageUrl(site) }} style={styles.image} accessibilityLabel={site.imageAlt} accessibilityIgnoresInvertColors />
+      <Image source={imageSource(site)} style={styles.image} accessibilityLabel={site.imageAlt} accessibilityIgnoresInvertColors />
       <View style={styles.body}>
         <Text style={styles.place}>{site.location.toUpperCase()}</Text>
         <Text style={styles.title} accessibilityRole="header">{site.name}</Text>

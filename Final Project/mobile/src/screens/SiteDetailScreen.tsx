@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react';
 import { ActivityIndicator, Image, Linking, ScrollView, StyleSheet, Text, View } from 'react-native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
-import { formatDate, imageUrl, loadSite, type HeritageSite } from '../services/api';
+import { formatDate, imageSource, loadSite, type HeritageSite } from '../services/api';
 import { colors, font, radius, space } from '../theme/tokens';
 import type { HomeStackParams } from '../navigation/AppNavigator';
 
@@ -17,7 +17,7 @@ export default function SiteDetailScreen({ route }: Props) {
 
   return (
     <ScrollView style={styles.screen} contentContainerStyle={{ paddingBottom: space[8] }}>
-      <Image source={{ uri: imageUrl(site) }} style={styles.image} accessibilityLabel={site.imageAlt} />
+      <Image source={imageSource(site)} style={styles.image} accessibilityLabel={site.imageAlt} />
       <View style={styles.content}>
         <Text style={styles.place}>{site.location.toUpperCase()} · {site.category.toUpperCase()}</Text>
         <Text style={styles.h1} accessibilityRole="header">{site.name}</Text>

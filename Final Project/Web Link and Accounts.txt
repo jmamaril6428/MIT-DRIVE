@@ -1,0 +1,27 @@
+PanHeritage Connect - Final Project, MITS02a Advanced Web and Mobile Development
+Julius Cesar O. Mamaril (MIT-25-1-SAS-0137) - PSU School of Advanced Studies
+
+Web Link: https://jmamaril6428.github.io/MIT-DRIVE/final-project/
+
+Source Code: https://github.com/jmamaril6428/MIT-DRIVE/tree/main/Final%20Project
+
+Mobile App (Android APK): Final Project/panheritage-connect.apk
+Download: https://github.com/jmamaril6428/MIT-DRIVE/raw/main/Final%20Project/panheritage-connect.apk
+Install: copy the APK to an Android 7.0+ phone, open it, allow "Install unknown apps" when asked.
+
+Possible Accounts:
+
+Tourism Admin Account (web dashboard - live GitHub Pages demo)
+No account needed: on the sign-in page, click "Open read-only demo".
+(Edits made in the demo stay in that browser tab only.)
+
+Tourism Admin Account (web dashboard - with the local API running, see README section 5)
+username: admin
+password: PanHeritage2026!
+(Development/demo credential only; it is disabled when NODE_ENV=production.)
+
+Tourist Account (mobile app)
+No account needed: tourists browse, search and open heritage sites without signing in.
+
+
+Note: The CI/CD workflow is committed at "Final Project/.github/workflows/final-project-ci.yml" and must be copied to the repository-root ".github/workflows/" folder before GitHub Actions will run it. The Centralized API is not hosted online, so the live web link is a read-only demo and the APK shows its bundled offline copy of the three sites unless it can reach a running API. The APK is signed with a debug key (fine for side-loading, not for Google Play). The API uses an in-memory store that resets on restart, and the page-view numbers used by the forecast are synthetic demo data.

@@ -21,7 +21,7 @@
 
   <!-- Actors -->
   <rect x="24" y="90" width="120" height="50" rx="10" fill="#A96A16"/>
-  <text x="84" y="112" text-anchor="middle" class="name">Tourism Admin</text>
+  <text x="84" y="112" text-anchor="middle" class="name" style="font-size:12.5px">Tourism Admin</text>
   <text x="84" y="128" text-anchor="middle" class="meta">[Person]</text>
   <rect x="24" y="370" width="120" height="50" rx="10" fill="#A96A16"/>
   <text x="84" y="392" text-anchor="middle" class="name">Tourist</text>
@@ -47,7 +47,7 @@
 
   <!-- Shared core -->
   <rect x="215" y="240" width="170" height="60" rx="10" fill="#fff" stroke="#A96A16" stroke-width="2"/>
-  <text x="300" y="264" text-anchor="middle" font-size="13" font-weight="700" fill="#8A5410">shared/heritage-core.js</text>
+  <text x="300" y="264" text-anchor="middle" font-size="12" font-weight="700" fill="#8A5410">shared/heritage-core.js</text>
   <text x="300" y="282" text-anchor="middle" font-size="11" fill="#46585f">[Library: client, rules, forecast]</text>
 
   <!-- API -->
